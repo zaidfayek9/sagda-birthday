@@ -39,10 +39,23 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 .q-ar{font-family:'Amiri','Tajawal',serif;font-size:17px;line-height:1.9;color:#e6d3e8;margin-top:12px}
 .by{margin-top:14px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.12em;color:#f1c99a;direction:ltr;text-transform:uppercase}
 .by small{display:block;text-transform:none;letter-spacing:.04em;opacity:.75;margin-top:3px;font-size:12px}
-.candle{margin:16px auto 0;width:12px;height:34px;position:relative}
-.candle i{position:absolute;bottom:0;left:2px;width:8px;height:22px;background:#f7e8d2;border-radius:2px}
-.candle b{position:absolute;bottom:20px;left:2px;width:8px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(#fff6c8,#ffb454 60%,transparent 72%);box-shadow:0 0 18px 6px rgba(255,170,80,.55);animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candle{margin:16px auto 0;width:28px;height:44px;position:relative;background:none;border:0;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+.tap{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#f1c99a;opacity:.7;margin-top:6px;direction:ltr}
+.candle i{position:absolute;bottom:0;left:8px;width:12px;height:30px;background:#f7e8d2;border-radius:2px}
+.candle b{position:absolute;bottom:28px;left:9px;width:10px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(#fff6c8,#ffb454 60%,transparent 72%);box-shadow:0 0 18px 6px rgba(255,170,80,.55);animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes fl{from{transform:scale(1,.92) rotate(-2deg)}to{transform:scale(.95,1.08) rotate(2deg)}}
+
+#wish{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#6a3a6e 0%,#2a1766 45%,#0f0a2e 100%);opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s;padding:24px;text-align:center}
+#wish.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+.big{position:relative;width:min(34vw,150px);height:min(62vh,420px);transform:scale(.08);transform-origin:50% 100%;transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+#wish.on .big{transform:scale(1)}
+.big i{position:absolute;bottom:0;left:0;right:0;height:64%;background:linear-gradient(90deg,#e9d5b8,#fbeedd 45%,#e6cfae);border-radius:6px 6px 4px 4px;box-shadow:0 0 60px rgba(255,170,90,.25)}
+.big b{position:absolute;bottom:62%;left:50%;margin-left:-16%;width:32%;height:30%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(#fff8d8,#ffb454 58%,transparent 72%);box-shadow:0 0 90px 40px rgba(255,160,70,.5);animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.wt{position:absolute;left:0;right:0;top:11vh;opacity:0;transition:opacity 1.4s ease 1.6s}
+#wish.on .wt{opacity:1}
+.wt h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:56px;color:#fff1de;direction:ltr;text-shadow:0 0 30px rgba(255,180,120,.6)}
+.gr{position:absolute;left:0;right:0;bottom:9vh;padding:0 24px;font-family:'Amiri','Tajawal',serif;font-size:25px;line-height:1.8;color:#fbeedd;opacity:0;transition:opacity 1.6s ease 3.2s}
+#wish.on .gr{opacity:1}
 </style>
 </head>
 <body>
@@ -57,12 +70,15 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 <div class="name fade" style="animation-delay:1.4s">Sagda</div>
 <div class="rule fade" style="animation-delay:1.9s">✦</div>
 <p class="q fade" style="animation-delay:2.2s">“It often seems to me that the night is much more alive and richly coloured than the day.”</p>
-<p class="q-ar fade" style="animation-delay:2.7s">«يبدو لي كثيرًا أن الليل أكثر حياةً وأغنى ألوانًا من النهار.»</p>
 <p class="by fade" style="animation-delay:3.1s">Vincent van Gogh<small>letter to Theo, Arles, 8 September 1888</small></p>
-<div class="candle fade" style="animation-delay:3.5s"><i></i><b></b></div>
+<button class="candle fade" id="c" style="animation-delay:3.2s" aria-label="candle"><i></i><b></b></button>
+<div class="tap fade" style="animation-delay:3.8s">tap the candle</div>
 </section>
 </main>
+<div id="wish" aria-live="polite"><div class="wt"><h2>Make a wish</h2></div><div class="big"><b></b><i></i></div><p class="gr">كل سنة وأنتِ طيبة، أتمنى لكِ عمراً سعيداً</p></div>
 <script>
+document.getElementById("c").addEventListener("click",function(){document.getElementById("wish").classList.add("on")});
+
 var s=document.getElementById('stars');
 for(var i=0;i<46;i++){var e=document.createElement('div');e.className='star';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*70+'%';e.style.animationDelay=(Math.random()*4)+'s';e.style.transform='scale('+(0.6+Math.random()*1.4)+')';s.appendChild(e)}
 </script>
