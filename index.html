@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sagda</title>
 <meta property="og:title" content="Sagda">
-<meta property="og:description" content="كل سنة وأنتِ طيبة، أتمنى لكِ عمراً سعيداً">
+<meta property="og:description" content="Happy birthday. I wish you a long and happy life.">
 <meta property="og:image" content="https://zaidfayek9.github.io/sagda-birthday/og.jpg">
 <meta name="theme-color" content="#1a1240">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Great+Vibes&family=Amiri:ital@0;1&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
@@ -80,6 +80,9 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 .pt{position:absolute;top:-24px;width:9px;height:13px;border-radius:80% 0 80% 0;background:#d4607c;opacity:.85;animation:pf linear infinite}
 @keyframes pf{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 .gr{z-index:3}
+.en{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.4;color:#fff1de;margin-top:4px;text-wrap:balance}
+.msg2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:21px;line-height:1.5;color:#f1c99a;margin-top:12px}
+.gr{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-weight:500;font-size:26px!important;line-height:1.4!important}
 </style>
 </head>
 <body>
@@ -92,8 +95,8 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 <div class="arch fade" style="animation-delay:.3s"><img src="sagda.jpg" alt="Sagda"></div>
 <div class="name fade" style="animation-delay:1s;margin-top:22px!important">Sagda</div>
 <div class="rule fade" style="animation-delay:1.9s">✦</div>
-<p class="msg fade" style="animation-delay:2.3s">أعياد الميلاد تفتح فيها السماء وترمي الورد لاجلنا انها تتمني لنا أياما سعيده وانا اتمني لك يوما جميل</p>
-<p class="msg2 fade" style="animation-delay:2.9s">كل سنة وأنتِ طيبة، أتمنى لكِ عمراً سعيداً</p>
+<p class="en fade" style="animation-delay:2.3s">“On birthdays the sky opens and scatters roses for our sake. It wishes us happy days, and I wish you a beautiful day.”</p>
+<p class="msg2 fade" style="animation-delay:2.9s">Happy birthday. I wish you a long and happy life.</p>
 <button class="candle fade" id="c" style="animation-delay:3.5s" aria-label="candle"><i></i><b></b></button>
 
 </section>
@@ -104,7 +107,7 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 <path d="M120 66V54Q132 50 144 54V66Z" fill="#f6dcc4"/><path d="M120 56Q126 61 132 56Q138 61 144 56" stroke-width="1.6"/>
 <path d="M132 53V43" stroke-width="2.6"/></g>
 <path d="M87 28L98 32" stroke="#e8745c" stroke-width="2.4"/><path d="M87 31L96 38" stroke="#fff1de" stroke-width="2.2"/><circle cx="130" cy="73" r="3" fill="#e8745c" stroke="none"/>
-<ellipse class="fl2" cx="132" cy="37" rx="4" ry="7" fill="#ffc46b" style="filter:drop-shadow(0 0 7px #ffa84d)"/></svg></div></div><div id="petals"></div><div class="wt"><h2>Make a wish</h2></div><div class="big"><b></b><i></i></div><p class="gr">كل سنة وأنتِ طيبة، أتمنى لكِ عمراً سعيداً</p></div>
+<ellipse class="fl2" cx="132" cy="37" rx="4" ry="7" fill="#ffc46b" style="filter:drop-shadow(0 0 7px #ffa84d)"/></svg></div></div><div id="petals"></div><div class="wt"><h2>Make a wish</h2></div><div class="big"><b></b><i></i></div><p class="gr">Happy birthday. I wish you a long and happy life.</p></div>
 <script>
 document.getElementById("c").addEventListener("click",function(){var w=document.getElementById("wish");if(w.classList.contains("on"))return;w.classList.add("on");
 setTimeout(function(){w.classList.add("cake")},6600);
