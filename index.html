@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Birthday Sagda</title>
+<meta property="og:title" content="Happy Birthday, Sagda">
+<meta property="og:description" content="It often seems to me that the night is much more alive and richly coloured than the day. — Vincent van Gogh">
+<meta property="og:image" content="https://zaidfayek9.github.io/sagda-birthday/og.jpg">
+<meta name="theme-color" content="#1a1240">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Great+Vibes&family=Amiri:ital@0;1&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#120d34;color:#f4e9dc;font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+.sky{position:fixed;inset:0;background:linear-gradient(180deg,#140e3a 0%,#2a1766 38%,#5a2a7a 70%,#b0576a 100%);z-index:0}
+.sky:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,170,90,.38),transparent 60%)}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:g 1s steps(4) infinite}
+@keyframes g{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(3%,3%)}}
+.star{position:fixed;width:2px;height:2px;border-radius:50%;background:#fff3d6;z-index:1;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.95}}
+main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.poster{width:100%;max-width:380px;padding:26px 22px 26px;text-align:center;border:1px solid rgba(255,225,190,.35);border-radius:6px;background:rgba(14,9,40,.42);backdrop-filter:blur(2px);box-shadow:0 20px 60px rgba(0,0,0,.45);position:relative}
+.poster:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,225,190,.16);border-radius:3px;pointer-events:none}
+.moon{width:34px;height:34px;margin:0 auto 12px;display:block}
+.fade{opacity:0;transform:translateY(10px);animation:in 1.4s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.arch{width:210px;height:250px;margin:0 auto;border-radius:105px 105px 6px 6px;overflow:hidden;border:1px solid rgba(255,225,190,.55);box-shadow:0 0 40px rgba(255,170,110,.25)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:saturate(.95) contrast(1.04)}
+.hb{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:#f1c99a;margin-top:20px;direction:ltr}
+.name{font-family:'Great Vibes',cursive;font-size:76px;line-height:1.05;color:#fff1de;direction:ltr;margin-top:2px;text-shadow:0 0 28px rgba(255,180,120,.45)}
+.rule{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0 14px;color:#f1c99a;font-size:11px}
+.rule:before,.rule:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,rgba(241,201,154,.7))}
+.rule:after{transform:scaleX(-1)}
+.q{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.38;color:#fbeedd;direction:ltr}
+.q-ar{font-family:'Amiri','Tajawal',serif;font-size:17px;line-height:1.9;color:#e6d3e8;margin-top:12px}
+.by{margin-top:14px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.12em;color:#f1c99a;direction:ltr;text-transform:uppercase}
+.by small{display:block;text-transform:none;letter-spacing:.04em;opacity:.75;margin-top:3px;font-size:12px}
+.candle{margin:16px auto 0;width:12px;height:34px;position:relative}
+.candle i{position:absolute;bottom:0;left:2px;width:8px;height:22px;background:#f7e8d2;border-radius:2px}
+.candle b{position:absolute;bottom:20px;left:2px;width:8px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(#fff6c8,#ffb454 60%,transparent 72%);box-shadow:0 0 18px 6px rgba(255,170,80,.55);animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes fl{from{transform:scale(1,.92) rotate(-2deg)}to{transform:scale(.95,1.08) rotate(2deg)}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div id="stars"></div>
+<div class="grain"></div>
+<main>
+<section class="poster">
+<svg class="moon fade" style="animation-delay:.1s" viewBox="0 0 34 34" fill="none" stroke="#f1c99a" stroke-width="1.2"><path d="M22 5a12 12 0 1 0 7 20 10 10 0 0 1-7-20z"/><path d="M27 6v4M25 8h4" /></svg>
+<div class="arch fade" style="animation-delay:.3s"><img src="sagda.jpg" alt="Sagda"></div>
+<div class="hb fade" style="animation-delay:1s">Happy Birthday</div>
+<div class="name fade" style="animation-delay:1.4s">Sagda</div>
+<div class="rule fade" style="animation-delay:1.9s">✦</div>
+<p class="q fade" style="animation-delay:2.2s">“It often seems to me that the night is much more alive and richly coloured than the day.”</p>
+<p class="q-ar fade" style="animation-delay:2.7s">«يبدو لي كثيرًا أن الليل أكثر حياةً وأغنى ألوانًا من النهار.»</p>
+<p class="by fade" style="animation-delay:3.1s">Vincent van Gogh<small>letter to Theo, Arles, 8 September 1888</small></p>
+<div class="candle fade" style="animation-delay:3.5s"><i></i><b></b></div>
+</section>
+</main>
+<script>
+var s=document.getElementById('stars');
+for(var i=0;i<46;i++){var e=document.createElement('div');e.className='star';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*70+'%';e.style.animationDelay=(Math.random()*4)+'s';e.style.transform='scale('+(0.6+Math.random()*1.4)+')';s.appendChild(e)}
+</script>
+</body>
+</html>
