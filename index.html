@@ -59,8 +59,27 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 .hb{font-style:italic;font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:#f1c99a;margin-top:20px;direction:ltr}
 .name{margin-top:2px!important}
 .en{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:20px;line-height:1.38;color:#fbeedd;direction:ltr;margin-top:2px}
-.msg{font-family:'Amiri','Tajawal',serif;font-size:18px;line-height:2.15;color:#fff1de;margin-top:12px;text-shadow:0 0 12px rgba(0,0,0,.35)}
+.msg{text-wrap:balance;font-family:'Amiri','Tajawal',serif;font-size:20px;line-height:2.15;color:#fff1de;margin-top:12px;text-shadow:0 0 12px rgba(0,0,0,.35)}
 .msg2{font-family:'Amiri','Tajawal',serif;font-size:21px;line-height:1.9;color:#f1c99a;margin-top:10px}
+
+.scene{position:absolute;left:0;right:0;top:50%;height:300px;margin-top:-170px;pointer-events:none;opacity:0;overflow:visible}
+#wish.cake .scene{opacity:1;transition:opacity .8s ease .5s}
+.ground{position:absolute;left:10%;right:10%;bottom:0;height:1px;background:rgba(255,225,190,.35)}
+.chefw{position:absolute;left:50%;bottom:0;width:250px;margin-left:-110px;transform:translateX(-130vw)}
+#wish.walk .chefw{transform:none;transition:transform 2.5s cubic-bezier(.3,.6,.35,1)}
+.chefw svg{width:100%;display:block;transform-origin:50% 100%}
+#wish.walk .chefw svg{animation:bob .42s ease-in-out infinite alternate}
+#wish.party .chefw svg{animation:hop .95s ease-in-out infinite}
+@keyframes bob{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-6px) rotate(1.2deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-26px) rotate(-3deg)}60%{transform:translateY(-26px) rotate(3deg)}85%{transform:translateY(0)}}
+.fl2{transform-origin:132px 44px;animation:fl 1.4s ease-in-out infinite alternate}
+#wish.cake .big,#wish.cake .wt{opacity:0!important;transition:opacity .9s ease!important}
+#wish.fin .gr{opacity:1;transition:opacity 1.6s ease}
+#wish.on:not(.fin) .gr{opacity:0}
+#petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pt{position:absolute;top:-24px;width:9px;height:13px;border-radius:80% 0 80% 0;background:#d4607c;opacity:.85;animation:pf linear infinite}
+@keyframes pf{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.gr{z-index:3}
 </style>
 </head>
 <body>
@@ -71,19 +90,28 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 <section class="poster">
 <svg class="moon fade" style="animation-delay:.1s" viewBox="0 0 34 34" fill="none" stroke="#f1c99a" stroke-width="1.2"><path d="M22 5a12 12 0 1 0 7 20 10 10 0 0 1-7-20z"/><path d="M27 6v4M25 8h4" /></svg>
 <div class="arch fade" style="animation-delay:.3s"><img src="sagda.jpg" alt="Sagda"></div>
-<div class="hb fade" style="animation-delay:1s">Happy Birthday</div>
-<div class="name fade" style="animation-delay:1.4s">Sagda</div>
+<div class="name fade" style="animation-delay:1s;margin-top:22px!important">Sagda</div>
 <div class="rule fade" style="animation-delay:1.9s">✦</div>
-<p class="en fade" style="animation-delay:2.3s">“On birthdays the sky opens and scatters roses for our sake. It wishes us happy days, and I wish you a beautiful day.”</p>
-<p class="msg fade" style="animation-delay:2.8s">أعياد الميلاد تفتح فيها السماء وترمي الورد لاجلنا انها تتمني لنا أياما سعيده وانا اتمني لك يوما جميل</p>
-<p class="msg2 fade" style="animation-delay:3.3s">كل سنة وأنتِ طيبة، أتمنى لكِ عمراً سعيداً</p>
-<button class="candle fade" id="c" style="animation-delay:3.8s" aria-label="candle"><i></i><b></b></button>
+<p class="msg fade" style="animation-delay:2.3s">أعياد الميلاد تفتح فيها السماء وترمي الورد لاجلنا انها تتمني لنا أياما سعيده وانا اتمني لك يوما جميل</p>
+<p class="msg2 fade" style="animation-delay:2.9s">كل سنة وأنتِ طيبة، أتمنى لكِ عمراً سعيداً</p>
+<button class="candle fade" id="c" style="animation-delay:3.5s" aria-label="candle"><i></i><b></b></button>
 
 </section>
 </main>
-<div id="wish" aria-live="polite"><div class="wt"><h2>Make a wish</h2></div><div class="big"><b></b><i></i></div><p class="gr">كل سنة وأنتِ طيبة، أتمنى لكِ عمراً سعيداً</p></div>
+<div id="wish" aria-live="polite"><div class="scene"><div class="ground"></div><div class="chefw"><svg id="chefsvg" viewBox="0 10 180 190" aria-hidden="true"><g fill="none" stroke="#fff1de" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 36C55 18 85 17 86 36C87 52 57 53 56 36Z" fill="rgba(255,241,222,.10)"/><path d="M55 28Q71 22 87 28"/><path d="M63 37l5 -1M76 37l5 1" stroke-width="1.8"/><path d="M66 45Q71 48 76 45" stroke-width="1.6"/><path d="M64 52L63 60M78 52L79 60"/><path d="M50 62Q71 55 92 62L96 130Q71 136 46 130Z" fill="rgba(255,241,222,.08)"/><path d="M63 60L71 96L79 60"/><path d="M71 96V130" stroke-width="1.6"/><path d="M50 62Q40 72 38 96L44 116"/><path d="M44 116Q30 112 28 104" stroke-width="1.8"/><path d="M54 134L50 190M88 134L92 190"/><path d="M40 192H60M84 192H104" stroke-width="2.2"/><path d="M92 62Q104 66 110 84L124 78"/><path d="M96 106L126 90"/><circle cx="126" cy="84" r="4" stroke-width="1.8"/>
+<ellipse cx="132" cy="82" rx="27" ry="4.5" fill="#3a2670"/>
+<path d="M112 80V66Q132 62 152 66V80Z" fill="#c4607f"/><path d="M112 68Q117 74 122 68Q127 75 132 68Q137 74 142 68Q147 74 152 68" stroke-width="1.6"/>
+<path d="M120 66V54Q132 50 144 54V66Z" fill="#f6dcc4"/><path d="M120 56Q126 61 132 56Q138 61 144 56" stroke-width="1.6"/>
+<path d="M132 53V43" stroke-width="2.6"/></g>
+<path d="M87 28L98 32" stroke="#e8745c" stroke-width="2.4"/><path d="M87 31L96 38" stroke="#fff1de" stroke-width="2.2"/><circle cx="130" cy="73" r="3" fill="#e8745c" stroke="none"/>
+<ellipse class="fl2" cx="132" cy="37" rx="4" ry="7" fill="#ffc46b" style="filter:drop-shadow(0 0 7px #ffa84d)"/></svg></div></div><div id="petals"></div><div class="wt"><h2>Make a wish</h2></div><div class="big"><b></b><i></i></div><p class="gr">كل سنة وأنتِ طيبة، أتمنى لكِ عمراً سعيداً</p></div>
 <script>
-document.getElementById("c").addEventListener("click",function(){document.getElementById("wish").classList.add("on")});
+document.getElementById("c").addEventListener("click",function(){var w=document.getElementById("wish");if(w.classList.contains("on"))return;w.classList.add("on");
+setTimeout(function(){w.classList.add("cake")},6600);
+setTimeout(function(){w.classList.add("walk")},7300);
+setTimeout(function(){w.classList.remove("walk");w.classList.add("walk","party");petals()},9900);
+setTimeout(function(){w.classList.add("fin")},10700)});
+function petals(){var P=document.getElementById("petals");for(var i=0;i<16;i++){var d=document.createElement("div");d.className="pt";d.style.left=Math.random()*100+"%";d.style.setProperty("--dx",(Math.random()*80-40)+"px");d.style.setProperty("--r",(Math.random()*540-270)+"deg");d.style.animationDuration=(6+Math.random()*4)+"s";d.style.animationDelay=(Math.random()*5)+"s";d.style.opacity=.55+Math.random()*.4;P.appendChild(d)}}
 
 var s=document.getElementById('stars');
 for(var i=0;i<46;i++){var e=document.createElement('div');e.className='star';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*70+'%';e.style.animationDelay=(Math.random()*4)+'s';e.style.transform='scale('+(0.6+Math.random()*1.4)+')';s.appendChild(e)}
